@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>泉州中凯石材有限公司 · 金贝壳 GOLDEN SHELL</title>
-<meta name="description" content="泉州中凯石材有限公司，2010 年创立于福建南安官桥，专注精装工程石材：矿山、荒料、大板、工程板与异形加工一体化。">
+<title>泉州中凯石材有限公司 · 酒店石材工程专家</title>
+<meta name="description" content="泉州中凯石材有限公司，2010 年创立于福建南安官桥，酒店石材工程专家、石材一体化服务商：荒料贸易、大板批发、规格板及异型加工、工程服务，年加工能力 40 万平方米。">
 <meta name="theme-color" content="#1A1714">
 <!-- 字体：中国大陆部署时建议将字体文件自托管，替换下面两行 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -113,32 +113,198 @@ section{position:relative}
 .sheet a small{font-family:var(--serif-en);font-style:italic;font-size:.9rem;letter-spacing:.04em;opacity:.55;margin-left:.8em}
 
 /* =========================================================
-   1. Hero：品牌片
+   首屏：公司形象（酒店工程 + 厂区 轮播）
    ========================================================= */
 .hero{height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#0E0C0A}
-.hero-media{position:absolute;inset:0;overflow:hidden}
-/* 视频比视口高 22%，把片子底部的硬字幕裁到画面外 */
-.hero-media video,.hero-media .hero-poster{position:absolute;left:0;top:0;width:100%;height:122%;object-fit:cover;object-position:center top}
-.hero-media video{transform:scale(calc(1.06 - var(--p,0)*.06));transform-origin:50% 40%}
+.hero-slides{position:absolute;inset:0}
+.hero-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.6s var(--ease-soft)}
+.hero-slide.on{opacity:1}
+/* 慢推镜：当前张从 1.1 缓慢推到 1；离开的那张等淡出后再复位 */
+.hero-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 0s 1.7s}
+.hero-slide.on img{transform:scale(1);transition:transform 9s linear}
+.hero-meta{position:absolute;right:var(--pad);bottom:clamp(64px,12vh,128px);display:flex;flex-direction:column;align-items:flex-end;gap:14px;color:rgba(247,243,236,.72)}
+.hero-cap{font-size:.78rem;letter-spacing:.2em}
+.hero-dots{display:flex;gap:6px}
+.hero-dots button{width:44px;height:24px;border:0;background:none;padding:0;cursor:pointer;display:grid;align-items:center;-webkit-tap-highlight-color:transparent}
+.hero-dots i{display:block;height:2px;border-radius:2px;background:rgba(247,243,236,.28);overflow:hidden;position:relative}
+.hero-dots i::after{content:"";position:absolute;inset:0;background:var(--paper);transform-origin:left;transform:scaleX(0)}
+.hero-dots button.on i::after{animation:dotFill var(--slide,6s) linear forwards}
+.hero-dots button.done i::after{transform:scaleX(1)}
+.hero-dots button:active i{transform:scaleY(1.6)}
+@keyframes dotFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .hero-shade{position:absolute;inset:0;background:
-  linear-gradient(to top,rgba(14,12,10,.78) 0%,rgba(14,12,10,.28) 38%,rgba(14,12,10,0) 62%),
-  linear-gradient(to right,rgba(14,12,10,.45) 0%,rgba(14,12,10,0) 55%)}
+  linear-gradient(to top,rgba(14,12,10,.86) 0%,rgba(14,12,10,.5) 42%,rgba(14,12,10,.12) 72%),
+  linear-gradient(to right,rgba(14,12,10,.6) 0%,rgba(14,12,10,.18) 50%,rgba(14,12,10,0) 72%),
+  linear-gradient(to bottom,rgba(14,12,10,.4) 0%,rgba(14,12,10,0) 22%)}
 .hero-copy{position:absolute;left:0;right:0;bottom:clamp(64px,12vh,128px);color:var(--paper)}
 .hero-copy .eyebrow{margin-bottom:22px}
 .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(3.6rem,10vw,8.6rem);letter-spacing:.14em;line-height:1;margin-left:-.04em}
 .hero .caps{display:block;margin-top:18px;font-size:clamp(.8rem,1.1vw,.98rem);color:rgba(247,243,236,.78)}
 .hero .tagline{margin-top:26px;font-family:var(--serif);font-size:clamp(1.05rem,1.7vw,1.4rem);letter-spacing:.3em;color:rgba(247,243,236,.92)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
-.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:rgba(247,243,236,.6);font-size:.7rem;letter-spacing:.34em}
-.scroll-cue i{display:block;width:1px;height:42px;background:linear-gradient(rgba(247,243,236,.7),rgba(247,243,236,0));transform-origin:top;animation:cue 2.4s var(--ease-soft) infinite}
-@keyframes cue{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+/* =========================================================
+   通用：分区标题
+   ========================================================= */
+.sec{padding:clamp(96px,15vh,170px) 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);align-items:end;margin-bottom:clamp(48px,8vh,96px)}
+.sec-head .h2{margin-top:16px}
+.sec-head .en{margin-top:8px;font-size:1.15rem}
+.eyebrow b{font-family:var(--serif-en);font-weight:500;font-size:.95rem;letter-spacing:.12em;color:var(--honey);margin-right:1.1em}
+.ph{margin:0}
+.ph .fr{overflow:hidden;border-radius:4px;background:var(--paper-3)}
+.dark .ph .fr{background:#24201B}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+.ph:hover img{transform:scale(1.04)}
+.ph figcaption{margin-top:12px;font-size:.84rem;letter-spacing:.2em;color:var(--muted)}
+.ph figcaption::before{content:"";display:inline-block;width:18px;height:1px;background:currentColor;vertical-align:middle;margin-right:10px;opacity:.7}
+.dark .ph figcaption{color:rgba(247,243,236,.6)}
+
+/* ---------- 01 企业简介 ---------- */
+.about-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,7vw,120px);align-items:start}
+.about-title{position:sticky;top:calc(var(--nav-h) + 48px)}
+.about-title .h2{margin:18px 0 10px}
+.about-title .en{font-size:1.15rem}
+.about-text p{font-size:clamp(1rem,1.1vw,1.08rem);line-height:2.05;color:var(--ink-2)}
+.about-text p+p{margin-top:1.3em}
+.about-text p:first-child::first-letter{font-family:var(--serif);font-weight:700;font-size:3.1em;float:left;line-height:1;margin:.08em .14em 0 0;color:var(--honey)}
+.scope{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.scope li,.equip li,.flow li{font-size:.84rem;letter-spacing:.12em;padding:7px 16px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+.stats.four{grid-template-columns:repeat(4,1fr)}
+.stats.four .n{font-size:clamp(2.4rem,4.4vw,4.2rem);white-space:nowrap}
+
+/* ---------- 02 厂区 ---------- */
+.factory{background:#14110E}
+.factory .lede{color:rgba(247,243,236,.78)}
+.pano{position:relative;margin:0 0 clamp(18px,2.4vw,32px);aspect-ratio:2400/728;overflow:hidden}
+.pano img{width:100%;height:100%;object-fit:cover;object-position:calc(var(--p,.5)*100%) 50%;transform:scale(calc(1.08 - var(--p,0)*.08))}
+.pano figcaption{position:absolute;right:var(--pad);bottom:18px;font-size:.78rem;letter-spacing:.24em;color:var(--paper);padding:6px 14px;border-radius:999px;background:rgba(14,12,10,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,32px)}
+.pair .fr{aspect-ratio:4/3}
+
+/* ---------- 03 资源储备 ---------- */
+.origins{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:clamp(36px,6vh,64px)}
+.origins li{padding:22px 0 20px;display:flex;flex-direction:column;gap:4px}
+.origins li+li{padding-left:clamp(12px,2vw,28px);border-left:1px solid var(--line)}
+.origins b{font-family:var(--serif);font-weight:600;font-size:clamp(1.05rem,1.6vw,1.35rem);letter-spacing:.14em}
+.origins span{font-family:var(--serif-en);font-style:italic;font-size:.95rem;color:var(--muted)}
+.bento{display:grid;grid-template-columns:1.7fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(14px,2vw,24px)}
+.bento .big{grid-row:span 2;display:flex;flex-direction:column}
+.bento .big .fr{flex:1;min-height:0}
+.bento .ph:not(.big) .fr{aspect-ratio:16/10}
+.library{padding-top:0}
+
+/* ---------- 04 智能制造 ---------- */
+.mfg{background:var(--paper-2)}
+.equip,.flow{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.flow li{border-color:var(--honey);color:var(--ink)}
+.flow li+li::before{content:"→";margin-right:10px;color:var(--honey)}
+.mfg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px)}
+.mfg-grid .fr{aspect-ratio:4/3}
+.bigstat{margin-top:clamp(56px,9vh,96px);padding-top:36px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:24px;flex-wrap:wrap}
+.bigstat .n{font-family:var(--serif);font-weight:600;font-size:clamp(3.2rem,9vw,7.4rem);line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.bigstat .n small{font-size:.32em;margin-left:.2em;font-weight:400}
+.bigstat p{font-size:1rem;letter-spacing:.2em;color:var(--ink-2)}
+#smart{background:var(--paper)}
+.cv-sticky img.contain,.step .m-img.contain{object-fit:contain;background:#fff;padding:5%}
+
+/* ---------- 05 企业资质 ---------- */
+.quals{background:#fff}
+.certs{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px)}
+.cert,.hon,.patents button{border:0;background:none;padding:0;text-align:left;cursor:zoom-in;-webkit-tap-highlight-color:transparent;color:inherit}
+.cert .paper{display:grid;place-items:center;aspect-ratio:4/5;padding:9%;border-radius:4px;background:var(--paper-2);transition:transform .14s ease-out,background-color .4s}
+.cert:hover .paper{background:var(--paper-3)}
+.cert:active .paper,.hon:active .fr,.patents button:active{transform:scale(.985)}
+.cert .paper img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 2px 4px rgba(26,23,20,.08),0 16px 36px rgba(26,23,20,.16);transition:transform .8s var(--ease-out)}
+.cert:hover .paper img{transform:translateY(-4px)}
+.cert b,.hon b{display:block;margin-top:16px;font-family:var(--serif);font-weight:600;font-size:1.02rem;letter-spacing:.1em;line-height:1.5}
+.cert small,.hon small{display:block;margin-top:4px;font-size:.78rem;letter-spacing:.06em;color:var(--muted)}
+
+/* ---------- 06 企业荣誉 ---------- */
+.honors{background:#14110E}
+.honor-top{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:center;margin-top:clamp(28px,5vh,48px)}
+.bignum{font-family:var(--serif-en);font-weight:500;font-size:clamp(7rem,17vw,13rem);line-height:.9;color:var(--honey);font-variant-numeric:tabular-nums}
+.patent-lead .h3{margin-top:14px;font-size:clamp(1.5rem,2.6vw,2.2rem);letter-spacing:.16em}
+.patent-lead .lede{margin-top:12px}
+.patents{display:grid;grid-template-columns:repeat(3,1fr);max-width:540px;width:100%;justify-self:end;gap:clamp(10px,1.4vw,18px)}
+.patents button{border-radius:3px;overflow:hidden;background:#fff;aspect-ratio:697/959;transition:transform .14s ease-out}
+.patents img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-out),opacity .4s}
+.patents button:hover img{transform:scale(1.04)}
+.honor-list{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px);margin-top:clamp(64px,10vh,110px);padding-top:clamp(40px,6vh,64px);border-top:1px solid var(--line-dark)}
+.hon .fr{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:#24201B;transition:transform .14s ease-out}
+.hon img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+.hon:hover img{transform:scale(1.05)}
+.honors .hon small{color:rgba(247,243,236,.55)}
+
+/* ---------- 07 合作伙伴 ---------- */
+.partners{background:#fff}
+.logos{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.logos li{position:relative;aspect-ratio:2/1;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background-color .4s}
+.logos li:hover{background:var(--paper)}
+.logos img{position:absolute;left:15%;top:22%;width:70%;height:56%;object-fit:contain;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.05);opacity:.72;transition:filter .5s,opacity .5s}
+.logos li:hover img{filter:none;opacity:1}
+@media (hover:none){.logos img{filter:none;opacity:1}}
+
+/* ---------- 08 案例 ---------- */
+.cases{background:var(--ink)}
+.cases-sub{font-family:var(--serif);font-weight:600;font-size:clamp(1.15rem,1.6vw,1.4rem);letter-spacing:.2em;margin:0 0 24px;display:flex;align-items:center;gap:16px}
+.cases-sub::after{content:"";flex:1;height:1px;background:var(--line-dark)}
+.case-grid{display:grid;gap:clamp(14px,2vw,24px);margin-bottom:clamp(64px,10vh,110px)}
+.case-grid.hotels{grid-template-columns:repeat(6,1fr)}
+.case-grid.hotels .case:nth-child(1),.case-grid.hotels .case:nth-child(2){grid-column:span 3}
+.case-grid.hotels .case:nth-child(n+3):nth-child(-n+5){grid-column:span 2}
+.case-grid.hotels .case:nth-child(6),.case-grid.hotels .case:nth-child(7){grid-column:span 3}
+.case-grid.others{grid-template-columns:repeat(3,1fr)}
+.case{position:relative;display:block;border:0;padding:0;background:#24201B;border-radius:4px;overflow:hidden;cursor:pointer;text-align:left;color:var(--paper);aspect-ratio:3/4;-webkit-tap-highlight-color:transparent;transition:transform .14s ease-out}
+.case-grid.hotels .case:nth-child(-n+2),.case-grid.hotels .case:nth-child(n+6){aspect-ratio:16/11}
+.case:active{transform:scale(.985)}
+.case img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease-out)}
+.case:hover img{transform:scale(1.05)}
+.case::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,12,10,.82) 0%,rgba(14,12,10,.25) 42%,rgba(14,12,10,0) 65%);pointer-events:none}
+.case .cap{position:absolute;left:clamp(16px,2vw,26px);right:clamp(16px,2vw,26px);bottom:clamp(16px,2vw,24px);z-index:1}
+.case .cap b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(1.05rem,1.5vw,1.35rem);letter-spacing:.12em;line-height:1.4}
+.case .cap .en{display:block;margin-top:2px;font-size:.92rem;color:rgba(247,243,236,.7)}
+.case .cap .city{display:inline-block;margin-top:10px;font-size:.72rem;letter-spacing:.18em;padding:4px 10px;border-radius:999px;background:rgba(247,243,236,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.case .more{position:absolute;right:14px;top:14px;z-index:1;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(247,243,236,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:.72rem;letter-spacing:.04em;opacity:0;transform:scale(.9);transition:opacity .3s,transform .4s var(--ease-out)}
+.case:hover .more,.case:focus-visible .more{opacity:1;transform:none}
+@media (hover:none){.case .more{opacity:1;transform:none}}
+.plist{display:grid;grid-template-columns:1fr 1.3fr .8fr;gap:clamp(24px,4vw,64px);padding-top:clamp(40px,6vh,64px);border-top:1px solid var(--line-dark)}
+.plist ul{list-style:none;margin-top:18px;columns:1}
+.plist div:nth-child(2) ul{columns:2;column-gap:32px}
+.plist li{font-size:.94rem;letter-spacing:.08em;line-height:2.3;color:rgba(247,243,236,.8);break-inside:avoid}
+.plist li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--honey);margin-right:12px;vertical-align:middle}
+.cases-quote{margin-top:clamp(80px,13vh,150px);text-align:center}
+.cases-quote .display{font-size:clamp(1.6rem,3.6vw,3rem);letter-spacing:.2em}
+.cases-quote .en{margin-top:14px;font-size:1.1rem}
+
+/* 案例详情 / 证书大图：从缩略图原位展开 */
+.cm-panel{grid-template-columns:1.45fr 1fr;width:min(1240px,100%);max-height:min(800px,calc(100vh - 32px))}
+.cm-media{position:relative;background:#14110E;display:flex;flex-direction:column;min-height:460px}
+.cm-main{position:relative;flex:1;min-height:0}
+.cm-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s var(--ease-out)}
+.cm-thumbs{display:flex;gap:8px;padding:10px;background:#14110E;overflow-x:auto}
+.cm-thumbs button{flex:0 0 76px;height:54px;border:0;padding:0;border-radius:3px;overflow:hidden;cursor:pointer;opacity:.5;outline:1px solid transparent;transition:opacity .3s,outline-color .3s}
+.cm-thumbs button[aria-current="true"]{opacity:1;outline-color:var(--honey)}
+.cm-thumbs img{width:100%;height:100%;object-fit:cover}
+.cm-thumbs:has(button:only-child){display:none}
+.lb{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:clamp(16px,5vw,64px)}
+.lb[hidden]{display:none}
+.lb .sm-scrim{background:rgba(8,7,6,.86)}
+.lb-fig{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;max-width:100%;max-height:100%}
+.lb-fig img{max-width:min(92vw,1000px);max-height:calc(100vh - 150px);width:auto;height:auto;border-radius:3px;box-shadow:0 30px 90px rgba(0,0,0,.5);background:#fff}
+.lb-fig figcaption{margin-top:16px;color:rgba(247,243,236,.82);font-size:.88rem;letter-spacing:.14em;text-align:center}
+.lb-nav{position:fixed;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:0;cursor:pointer;background:rgba(247,243,236,.12);color:var(--paper);display:grid;place-items:center;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .12s ease-out,background-color .3s}
+.lb-nav:hover{background:rgba(247,243,236,.22)}
+.lb-nav:active{transform:scale(.94)}
+.lb-nav svg{width:16px;height:16px}
+.lb-prev{left:clamp(8px,2vw,28px)}.lb-next{right:clamp(8px,2vw,28px)}
+.lb .sm-close{position:fixed;right:clamp(8px,2vw,28px);top:clamp(8px,2vw,28px);background:rgba(247,243,236,.14);color:var(--paper)}
 
 /* =========================================================
-   2. 起源：粘性全幅图 + 逐行显现
+   宗旨：粘性全幅图 + 逐行显现
    ========================================================= */
 .origin{height:220vh}
 .origin .sticky{position:sticky;top:0;height:100vh;overflow:hidden}
-.origin .bg{position:absolute;inset:-4%;background:url(assets/block-sea.jpg) center/cover no-repeat;transform:scale(calc(1.16 - var(--p,0)*.16));filter:brightness(calc(.86 - var(--p,0)*.3))}
+.origin .bg{position:absolute;inset:-4%;background:url(assets/bro/factory-panorama.jpg) 12% 60%/cover no-repeat;transform:scale(calc(1.16 - var(--p,0)*.16));filter:brightness(calc(.86 - var(--p,0)*.3))}
 .origin .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(14,12,10,0) 0%,rgba(14,12,10,.55) 85%)}
 .origin .copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 var(--pad)}
 .origin .line{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,5.6vw,4.6rem);letter-spacing:.16em;line-height:1.5;opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity 1.2s var(--ease-out),transform 1.2s var(--ease-out),filter 1.2s var(--ease-out)}
@@ -147,27 +313,6 @@ section{position:relative}
 .origin .lede{margin-top:28px;text-align:center}
 .origin .en,.origin .lede{opacity:0;transition:opacity 1.2s var(--ease-out)}
 .origin .en.on,.origin .lede.on{opacity:1}
-
-/* =========================================================
-   3. 纹理：纵向滚动驱动横向长卷
-   ========================================================= */
-.texture{height:var(--h,420vh)}
-.texture .sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
-.track{display:flex;align-items:center;gap:clamp(24px,4vw,64px);padding:0 var(--pad);will-change:transform}
-.tex-intro{flex:0 0 min(440px,78vw)}
-.tex-intro .h2{margin:18px 0 10px}
-.tex-intro .en{font-size:1.15rem}
-.tex-intro .lede{margin-top:26px}
-.tex-intro .hint{margin-top:34px;display:flex;align-items:center;gap:12px;font-size:.78rem;letter-spacing:.24em;color:var(--muted)}
-.tex-intro .hint i{width:48px;height:1px;background:currentColor}
-.tex{flex:0 0 min(60vw,880px)}
-.tex .frame{overflow:hidden;border-radius:4px;aspect-ratio:16/10;background:var(--paper-3)}
-.tex img{width:100%;height:100%;object-fit:cover;transform:scale(var(--s,1.08));transform-origin:center}
-.tex figcaption{display:flex;align-items:baseline;gap:16px;margin-top:18px}
-.tex figcaption b{font-family:var(--serif);font-weight:600;font-size:1.12rem;letter-spacing:.16em}
-.tex figcaption .en{font-size:1rem}
-.tex figcaption span:last-child{margin-left:auto;font-size:.88rem;color:var(--muted);letter-spacing:.06em}
-.tex-num{font-family:var(--serif-en);font-size:.9rem;color:var(--muted);letter-spacing:.2em}
 
 /* =========================================================
    4. 工艺：粘性图片 + 步骤
@@ -187,7 +332,7 @@ section{position:relative}
 .cv-sticky{position:sticky;top:calc(50vh - 34vh);height:68vh;border-radius:4px;overflow:hidden;background:var(--paper-3)}
 .cv-sticky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1s var(--ease-out),transform 1.6s var(--ease-out)}
 .cv-sticky img.on{opacity:1;transform:none}
-.cv-index{position:absolute;left:20px;bottom:18px;z-index:2;color:var(--paper);font-family:var(--serif-en);letter-spacing:.24em;font-size:.95rem;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.cv-index{position:absolute;left:20px;bottom:18px;z-index:2;padding:4px 12px;border-radius:999px;background:rgba(14,12,10,.42);color:var(--paper);font-family:var(--serif-en);letter-spacing:.24em;font-size:.95rem;text-shadow:0 1px 12px rgba(0,0,0,.4)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(80px,12vh,140px);border-top:1px solid var(--line)}
 .stat{padding:40px 0 0;padding-right:20px}
 .stat+.stat{padding-left:clamp(16px,3vw,48px);border-left:1px solid var(--line)}
@@ -195,25 +340,6 @@ section{position:relative}
 .stat .n small{font-size:.36em;letter-spacing:.08em;margin-left:.2em;font-weight:400}
 .stat .l{margin-top:14px;font-size:.92rem;letter-spacing:.14em;color:var(--ink-2)}
 .stat .f{margin-top:6px;font-size:.76rem;color:var(--muted);letter-spacing:.04em}
-
-/* =========================================================
-   5. 光透：鼠标/滚动驱动背光
-   ========================================================= */
-.lightstage{height:100vh;min-height:620px;overflow:hidden;cursor:none;touch-action:pan-y}
-@media (hover:none){.lightstage{cursor:auto}}
-.ls-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ls-base{filter:brightness(.2) saturate(.35) contrast(1.1)}
-.ls-lit{filter:saturate(1.12) brightness(1.06);
-  -webkit-mask-image:radial-gradient(circle var(--r,22vmax) at var(--x,50%) var(--y,50%),#000 0%,rgba(0,0,0,.55) 42%,transparent 100%);
-          mask-image:radial-gradient(circle var(--r,22vmax) at var(--x,50%) var(--y,50%),#000 0%,rgba(0,0,0,.55) 42%,transparent 100%)}
-.ls-glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle calc(var(--r,22vmax)*.7) at var(--x,50%) var(--y,50%),rgba(227,167,90,.34),rgba(227,167,90,0) 70%)}
-.ls-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(14,12,10,.7) 0%,rgba(14,12,10,.15) 45%,rgba(14,12,10,0) 70%)}
-.ls-copy{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);pointer-events:none}
-.ls-copy h2{font-size:clamp(4rem,11vw,9rem);letter-spacing:.3em;line-height:1;margin:22px 0 14px}
-.ls-copy .en{font-size:clamp(1.1rem,1.6vw,1.4rem)}
-.ls-copy .lede{margin-top:30px;max-width:22em}
-.ls-hint{position:absolute;left:var(--pad);bottom:32px;display:flex;align-items:center;gap:12px;font-size:.76rem;letter-spacing:.26em;color:rgba(247,243,236,.55)}
-.ls-hint i{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 14px 4px rgba(227,167,90,.6)}
 
 /* =========================================================
    6. 石材馆
@@ -266,37 +392,6 @@ section{position:relative}
 .sm-close{position:absolute;right:14px;top:14px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;background:rgba(247,243,236,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;place-items:center;transition:transform .12s ease-out}
 .sm-close:active{transform:scale(.94)}
 .sm-close svg{width:14px;height:14px}
-
-/* =========================================================
-   7. 空间
-   ========================================================= */
-.space{height:120vh;overflow:clip}   /* clip 不会建立滚动容器，内部 sticky 才能生效 */
-.space .img{position:absolute;inset:-12% 0;background-size:cover;background-position:center;transform:translate3d(0,calc((var(--p,.5) - .5)*-14%),0)}
-.space .shade{position:absolute;inset:0}
-.space.left .shade{background:linear-gradient(to right,rgba(14,12,10,.66),rgba(14,12,10,.1) 55%,rgba(14,12,10,0))}
-.space.right .shade{background:linear-gradient(to left,rgba(14,12,10,.66),rgba(14,12,10,.1) 55%,rgba(14,12,10,0))}
-.space .copy{position:sticky;top:0;height:100vh;display:flex;align-items:center}
-.space.right .copy .wrap{display:flex;justify-content:flex-end}
-.space .txt{max-width:min(780px,100%)}
-.space .h2{font-size:clamp(1.9rem,4vw,3.4rem);letter-spacing:.14em;line-height:1.45}
-.space .en{margin-top:16px;font-size:clamp(1rem,1.4vw,1.2rem)}
-.space .lede{margin-top:22px}
-.quote{padding:clamp(110px,18vh,200px) 0;text-align:center}
-.quote .frame{position:relative;width:min(1100px,100%);margin:0 auto clamp(48px,8vh,80px);aspect-ratio:21/9;overflow:hidden;border-radius:4px}
-.quote .frame img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.12 - var(--p,0)*.12))}
-.quote .h2{font-size:clamp(1.8rem,3.6vw,3rem);letter-spacing:.2em}
-.quote .en{margin-top:14px;font-size:1.1rem}
-.projects{padding:0 0 clamp(110px,16vh,180px)}
-.projects-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:clamp(64px,10vh,110px);border-top:1px solid var(--line-dark);margin-bottom:40px}
-.projects-head .h2{font-size:clamp(1.8rem,3vw,2.6rem);margin-top:14px}
-.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}
-.proj{position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:#24201B}
-.proj>.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55;transition:transform 1.2s var(--ease-out)}
-.proj:hover>.bg{transform:scale(1.05)}
-.proj .cap{position:absolute;left:20px;right:20px;bottom:20px}
-.proj .cap b{display:block;font-family:var(--serif);font-weight:600;letter-spacing:.14em;font-size:1.1rem}
-.proj .cap span{font-size:.8rem;letter-spacing:.14em;color:rgba(247,243,236,.6)}
-.proj .ph{position:absolute;right:16px;top:16px;font-size:.68rem;letter-spacing:.2em;padding:4px 10px;border:1px dashed rgba(247,243,236,.4);border-radius:999px;color:rgba(247,243,236,.7)}
 
 /* =========================================================
    创始人
@@ -459,9 +554,15 @@ footer a:hover{color:var(--ink)}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .nav-links{display:none}
   .menu-btn{display:block}
+  .logos{grid-template-columns:repeat(4,1fr)}
+  .origins{grid-template-columns:repeat(3,1fr)}
+  .origins li:nth-child(4){padding-left:0;border-left:0}
+  .origins li:nth-child(n+4){border-top:1px solid var(--line)}
 }
 @media (max-width:860px){
-  .craft-head,.contact-grid,.locate-grid{grid-template-columns:1fr}
+  .craft-head,.contact-grid,.locate-grid,.sec-head,.about-grid,.honor-top{grid-template-columns:1fr}
+  .sec-head{gap:20px}
+  .about-title{position:static}
   .craft-grid{grid-template-columns:1fr}
   .craft-visual{display:none}
   .step{min-height:auto;opacity:1;padding:40px 0}
@@ -471,13 +572,24 @@ footer a:hover{color:var(--ink)}
   .card.featured{grid-row:auto}
   .sm-panel{grid-template-columns:1fr;max-height:calc(100vh - 24px);overflow:auto}
   .sm-media{min-height:0;aspect-ratio:16/10}
-  .proj-grid{grid-template-columns:1fr 1fr}
-  .proj:last-child{display:none}
+  .cm-media{min-height:0}
+  .cm-main{flex:none;aspect-ratio:4/3}
   .stats{grid-template-columns:1fr}
+  .stats.four{grid-template-columns:1fr 1fr;column-gap:20px}
   .stat+.stat{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:32px}
+  .stats.four .stat:nth-child(2){border-top:0;margin-top:0}
   .stat{padding-top:32px}
-  .tex{flex-basis:80vw}
-  .tex figcaption span:last-child{display:none}
+  .stats.four .stat .n{font-size:2.6rem}
+  .pano{aspect-ratio:4/3}
+  .bento{grid-template-columns:1fr;grid-template-rows:none}
+  .bento .big{grid-row:auto}
+  .bento .big .fr{aspect-ratio:4/3;flex:none}
+  .mfg-grid,.certs,.honor-list{grid-template-columns:1fr 1fr}
+  .case-grid.hotels{grid-template-columns:1fr 1fr}
+  .case-grid.hotels .case:nth-child(n):nth-child(n){grid-column:auto;aspect-ratio:3/4}
+  .case-grid.hotels .case:nth-child(1):nth-child(1){grid-column:span 2;aspect-ratio:4/3}
+  .case-grid.others{grid-template-columns:1fr 1fr}
+  .plist{grid-template-columns:1fr}
   .nav-cta{display:none}
   /* 手机：视频铺满整屏背景（竖屏视频正合适），文字压在下半部分的暗部 */
   .f-media{transform:none}   /* 仍然靠右对齐：人物在画面右侧 */
@@ -500,7 +612,8 @@ footer a:hover{color:var(--ink)}
 @media (max-width:560px){
   .row2{grid-template-columns:1fr;gap:0}
   .hero h1{letter-spacing:.1em}
-  .hero .tagline{letter-spacing:.16em}
+  .hero .tagline{letter-spacing:.06em;font-size:1rem}
+  .hero-meta{left:var(--pad);right:auto;top:calc(var(--nav-h) + 20px);bottom:auto;align-items:flex-start}
   .lib-head{margin-bottom:32px}
   .seg{width:100%;overflow-x:auto}
   .seg button{padding:0 .9em;flex:1}
@@ -509,21 +622,24 @@ footer a:hover{color:var(--ink)}
   .pin.hq::before{width:22px}
   .cm-inlabel{font-size:.56rem;letter-spacing:.1em}
   .endcard .facts span{padding:0 12px}
-  .space .h2{font-size:1.9rem}
-  .space.right .copy .wrap{justify-content:flex-start}
-  .space.right .shade{background:linear-gradient(to right,rgba(14,12,10,.66),rgba(14,12,10,.1) 60%,rgba(14,12,10,0))}
-  .proj-grid{grid-template-columns:1fr}
-  .proj{aspect-ratio:4/3}
-  .proj:last-child{display:block}
-  .scroll-cue{display:none}
   .hero-copy{bottom:calc(48px + env(safe-area-inset-bottom))}
-  .tex{flex-basis:78vw}
-  .tex .frame{aspect-ratio:4/5}
   .card .meta{flex-direction:column;align-items:flex-start;gap:0;margin-top:10px}
   .card .meta b{font-size:1rem}
   .card .meta .en{font-size:.84rem}
-  .space.left .shade,.space.right .shade{background:linear-gradient(to bottom,rgba(14,12,10,.7) 0%,rgba(14,12,10,.35) 45%,rgba(14,12,10,.05) 75%)}
-  .space .copy{align-items:flex-start;padding-top:calc(var(--nav-h) + 48px)}
+  .pair{grid-template-columns:1fr}
+  .logos{grid-template-columns:repeat(3,1fr)}
+  .logos img{left:12%;width:76%}
+  .origins{grid-template-columns:1fr 1fr}
+  .origins li:nth-child(n){padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .origins li:nth-child(-n+2){border-top:0}
+  .origins li:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+  .case-grid.others{grid-template-columns:1fr 1fr;gap:10px}
+  .case-grid.hotels{gap:10px}
+  .case .cap b{font-size:.98rem;letter-spacing:.06em}
+  .case .cap .en{display:none}
+  .plist div:nth-child(2) ul{columns:1}
+  .patents{gap:8px}
+  .about-text p:first-child::first-letter{font-size:2.6em}
 }
 
 /* =========================================================
@@ -533,16 +649,16 @@ footer a:hover{color:var(--ink)}
   html{scroll-behavior:auto}
   [data-reveal]{transform:none;transition:opacity .4s ease}
   .origin .line{transform:none;filter:none;transition:opacity .4s ease}
-  .scroll-cue i{animation:none}
   .pin{transition:opacity .4s ease}
   .pin.hq i::after{animation:none;opacity:0}
-  .hero-media video{display:none}
-  .card .media>div,.card .media img,.proj>div,.cv-sticky img{transition:opacity .3s ease;transform:none!important}
-  .space .img,.quote .frame img,.origin .bg{transform:none!important}
+  .hero-slide img,.hero-slide.on img{transform:none;transition:none}
+  .hero-slide{transition:opacity .4s ease}
+  .hero-dots button.on i::after{animation:none;transform:scaleX(1)}
+  .card .media>div,.card .media img,.cv-sticky img,.ph img,.case img,.hon img,.patents img{transition:opacity .3s ease;transform:none!important}
+  .origin .bg,.pano img{transform:none!important}
   .timeline::after{transition:none}
   .card.enter{animation:none}
-}
-@media (prefers-reduced-transparency:reduce){
+}@media (prefers-reduced-transparency:reduce){
   .nav.scrolled::before{background:var(--ink);backdrop-filter:none}
   .nav.on-light.scrolled::before{background:var(--paper)}
   .sheet{background:var(--ink);backdrop-filter:none}
@@ -564,192 +680,187 @@ footer a:hover{color:var(--ink)}
       <span class="brand-mark">UNZK</span><span class="brand-cn">中凯石材</span>
     </a>
     <nav class="nav-links" aria-label="主导航">
-      <a href="#origin">起源</a>
-      <a href="#texture">纹理</a>
-      <a href="#craft">工艺</a>
-      <a href="#light">光透</a>
-      <a href="#library">石材馆</a>
-      <a href="#space">空间</a>
+      <a href="#about">简介</a>
+      <a href="#factory">厂区</a>
+      <a href="#reserve">资源</a>
+      <a href="#manufacture">智造</a>
+      <a href="#qualification">资质</a>
+      <a href="#honors">荣誉</a>
+      <a href="#partners">伙伴</a>
+      <a href="#cases">案例</a>
       <a href="#founder">创始人</a>
       <a href="#contact">联系</a>
     </nav>
-    <a class="btn nav-cta" href="#contact">索取样板</a>
+    <a class="btn nav-cta" href="#contact">项目咨询</a>
     <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
 <div class="sheet" id="sheet" aria-hidden="true">
-  <a href="#origin">起源<small>Origin</small></a>
-  <a href="#texture">纹理<small>Texture</small></a>
-  <a href="#craft">工艺<small>Craft</small></a>
-  <a href="#light">光透<small>Translucence</small></a>
-  <a href="#library">石材馆<small>Library</small></a>
-  <a href="#space">空间<small>Spaces</small></a>
+  <a href="#about">企业简介<small>About Us</small></a>
+  <a href="#factory">厂区展示<small>Factory</small></a>
+  <a href="#reserve">资源储备<small>Material Reserve</small></a>
+  <a href="#manufacture">智能制造<small>Manufacturing</small></a>
+  <a href="#qualification">企业资质<small>Certificates</small></a>
+  <a href="#honors">企业荣誉<small>Honors</small></a>
+  <a href="#partners">合作伙伴<small>Partners</small></a>
+  <a href="#cases">工程案例<small>Projects</small></a>
   <a href="#founder">创始人<small>Founder</small></a>
   <a href="#contact">联系<small>Contact</small></a>
 </div>
 
 <main id="top">
 
-<!-- ================= 1. Hero ================= -->
-<section class="hero dark" data-theme="dark" data-progress>
-  <div class="hero-media">
-    <img class="hero-poster" src="assets/poster.jpg" alt="">
-    <!-- 品牌片：只循环 3.0s–20.6s（纹理→打磨→透光），片底硬字幕被裁到画面外 -->
-    <video id="heroVideo" src="6fbfcf4a202c75ea3a56011d110a3634.mp4" poster="assets/poster.jpg" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>
+<!-- ================= 首屏：公司 ================= -->
+<section class="hero dark" data-theme="dark">
+  <div class="hero-slides" id="heroSlides">
+    <figure class="hero-slide on" data-cap="银川万豪酒店 · 大堂"><img src="assets/bro/case-yinchuan-2.jpg" alt="银川万豪酒店大堂石材"></figure>
+    <figure class="hero-slide" data-cap="中凯 · 荒料堆场"><img src="assets/bro/reserve-yard.jpg" alt="中凯石材荒料堆场与龙门吊" loading="lazy"></figure>
+    <figure class="hero-slide" data-cap="惠州好益康酒店 · 大堂"><img src="assets/bro/case-huizhou-2.jpg" alt="惠州好益康酒店大堂石材地面" loading="lazy"></figure>
+    <figure class="hero-slide" data-cap="中凯 · 智能化生产车间"><img src="assets/bro/smart-workshop.jpg" alt="中凯石材智能化生产车间" loading="lazy"></figure>
   </div>
   <div class="hero-shade"></div>
   <div class="hero-copy">
     <div class="wrap">
-      <p class="eyebrow" data-reveal>UNZK · 泉州中凯石材</p>
-      <h1 data-reveal style="--d:.1s">金贝壳</h1>
-      <span class="caps" data-reveal style="--d:.2s">Golden Shell</span>
-      <p class="tagline" data-reveal style="--d:.32s">亿万年海域时光　淬炼天然华美</p>
+      <p class="eyebrow" data-reveal>UNZK · 泉州中凯石材有限公司 · 始于 2010</p>
+      <h1 data-reveal style="--d:.1s">中凯石材</h1>
+      <span class="caps" data-reveal style="--d:.2s">Hotel Stone Engineering Expert</span>
+      <p class="tagline" data-reveal style="--d:.32s">酒店石材工程专家　·　石材一体化服务商</p>
       <div class="hero-actions" data-reveal style="--d:.44s">
-        <a class="btn btn-light" href="#library">探索石材</a>
+        <a class="btn btn-light" href="#cases">查看工程案例</a>
         <button class="btn btn-ghost" id="playFilm" type="button">
           <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.8v10.4L12 7z" fill="currentColor"/></svg>观看品牌片
         </button>
       </div>
     </div>
   </div>
-  <a class="scroll-cue" href="#origin" aria-label="向下滚动"><span>向下</span><i></i></a>
-</section>
-
-<!-- ================= 2. 起源 ================= -->
-<section class="origin dark" id="origin" data-theme="dark" data-progress="sticky">
-  <div class="sticky">
-    <div class="bg" role="img" aria-label="日落时分，一块金贝壳荒料立在海浪中"></div>
-    <div class="shade"></div>
-    <div class="copy">
-      <p class="eyebrow" style="margin-bottom:28px">起源 · Origin</p>
-      <span class="line" data-at=".18">层叠之间，</span>
-      <span class="line" data-at=".32">藏着海的记忆。</span>
-      <p class="en" data-at=".46">Between layers, hidden memories of the sea.</p>
-      <p class="lede" data-at=".56">来自远古海域的沉积。贝壳与砂砾在时间里层层叠压，<br>直到成为石，等待被切开、被看见。</p>
+  <div class="hero-meta" aria-label="切换首屏图片">
+    <span class="hero-cap" id="heroCap" aria-live="polite">银川万豪酒店 · 大堂</span>
+    <div class="hero-dots" id="heroDots">
+      <button type="button" aria-label="第 1 张" class="on"><i></i></button>
+      <button type="button" aria-label="第 2 张"><i></i></button>
+      <button type="button" aria-label="第 3 张"><i></i></button>
+      <button type="button" aria-label="第 4 张"><i></i></button>
     </div>
   </div>
 </section>
 
-<!-- ================= 3. 纹理 ================= -->
-<section class="texture light" id="texture" data-theme="light">
-  <div class="sticky">
-    <div class="track" id="track">
-      <div class="tex-intro">
-        <p class="eyebrow">纹理 · Texture</p>
-        <h2 class="display h2">留下了<br>自己的纹理</h2>
-        <p class="en">Leaves its own texture.</p>
-        <p class="lede">每一块石材的纹理都不可复制。孔隙、层理、断面与光泽，是它在漫长时间里写下的记录。</p>
-        <p class="hint"><i></i>继续向下滚动</p>
-      </div>
-      <figure class="tex"><div class="frame"><img src="assets/macro.jpg" alt="金贝壳石材孔隙微距" loading="lazy"></div>
-        <figcaption><span class="tex-num">01</span><b>孔隙</b><span class="en">Pores</span><span>海水退去后，留下的呼吸</span></figcaption></figure>
-      <figure class="tex"><div class="frame"><img src="assets/cliff.jpg" alt="海边礁石上的石材断面" loading="lazy"></div>
-        <figcaption><span class="tex-num">02</span><b>断面</b><span class="en">Section</span><span>自然开裂的一面，最诚实</span></figcaption></figure>
-      <figure class="tex"><div class="frame"><img src="assets/texture.jpg" alt="石板断面上的层理" loading="lazy"></div>
-        <figcaption><span class="tex-num">03</span><b>层理</b><span class="en">Strata</span><span>切开的断面，每一层都是一段时间</span></figcaption></figure>
-      <figure class="tex"><div class="frame"><img src="assets/droplet.jpg" alt="抛光石材表面的水珠" loading="lazy"></div>
-        <figcaption><span class="tex-num">04</span><b>水光</b><span class="en">Sheen</span><span>抛光之后，水珠停在表面</span></figcaption></figure>
-      <figure class="tex"><div class="frame"><img src="assets/edge-glow.jpg" alt="背光下透出琥珀色的石材边缘" loading="lazy"></div>
-        <figcaption><span class="tex-num">05</span><b>透光</b><span class="en">Translucence</span><span>光从背后穿过，纹理显现</span></figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 4. 工艺 ================= -->
-<section class="craft light" id="craft" data-theme="light">
+<!-- ================= 01 企业简介 ================= -->
+<section class="about light sec" id="about" data-theme="light">
   <div class="wrap">
-    <div class="craft-head">
-      <div data-reveal>
-        <p class="eyebrow">工艺 · Craft</p>
-        <h2 class="display h2">细细打磨</h2>
-        <p class="en">Finely polished — from quarry to space.</p>
+    <div class="about-grid">
+      <div class="about-title" data-reveal>
+        <p class="eyebrow"><b>01</b>企业简介 · About Us</p>
+        <h2 class="display h2">值得信赖的<br>石材工程服务商</h2>
+        <p class="en">A trusted stone engineering service provider.</p>
       </div>
-      <p class="lede" data-reveal style="--d:.1s">从矿山到空间，中凯石材自 2010 年起，把矿山开发、荒料进口、大板加工与工程配套放在同一条链路里，让每一块石材在交付前都经过同一双手。</p>
-    </div>
-
-    <div class="craft-grid">
-      <div class="craft-steps">
-        <article class="step active" data-step="0">
-          <span class="num">01</span>
-          <h3 class="h3">矿山</h3><p class="en">Quarry</p>
-          <p class="lede">参与上游矿山开发，从源头挑选纹理与色泽稳定的石料。</p>
-          <img class="m-img" src="assets/cliff.jpg" alt="" loading="lazy">
-        </article>
-        <article class="step" data-step="1">
-          <span class="num">02</span>
-          <h3 class="h3">荒料</h3><p class="en">Block</p>
-          <p class="lede">长期从土耳其、意大利、西班牙进口荒料，常备板材现货。</p>
-          <img class="m-img" src="assets/poster.jpg" alt="" loading="lazy">
-        </article>
-        <article class="step" data-step="2">
-          <span class="num">03</span>
-          <h3 class="h3">大板</h3><p class="en">Slab</p>
-          <p class="lede">锯切、研磨、抛光。在官桥的工厂里，荒料成为可以被使用的大板。</p>
-          <img class="m-img" src="assets/polish.jpg" alt="" loading="lazy">
-        </article>
-        <article class="step" data-step="3">
-          <span class="num">04</span>
-          <h3 class="h3">工程</h3><p class="en">Project</p>
-          <p class="lede">工程板与异形加工配套，为高端酒店与精装项目交付完整的石材方案。</p>
-          <img class="m-img" src="assets/kitchen.jpg" alt="" loading="lazy">
-        </article>
-      </div>
-      <div class="craft-visual" aria-hidden="true">
-        <div class="cv-sticky" id="cv">
-          <img class="on" src="assets/cliff.jpg" alt="">
-          <img src="assets/poster.jpg" alt="">
-          <img src="assets/polish.jpg" alt="">
-          <img src="assets/kitchen.jpg" alt="">
-          <span class="cv-index" id="cvIndex">01 / 04</span>
-        </div>
+      <div class="about-text">
+        <p data-reveal>泉州中凯石材有限公司创于 2010 年 5 月，公司位于福建省南安市官桥南联工业区。这里是著名的“闽南金三角腹部”，交通十分便捷，地理优势明显，“海、陆、空”立体交通网遍布其间，运输相当方便。</p>
+        <p data-reveal>公司注册资金 5128 万元，占地总面积超过 35 亩。拥有一批优秀的专业技术队伍和现代化管理人才，是一家集生产、销售、服务为一体的综合性企业。公司业务范围广泛，专业技术精湛，目前涉足大理石荒料贸易、大板批发、规格板及异型石材加工、工程服务，年生产加工能力达到 40 万平方米。</p>
+        <p data-reveal>公司长期从土耳其、意大利、巴西、印度、沙特及世界各国进口各种荒料，并长期库存大量荒料、大板现货，以满足市场需求。公司每年参与建设多个星级酒店，其中包括淮北矿业大厦、陕西国宾馆等鲁班奖项目。</p>
+        <p data-reveal>中凯石材坚持贯彻“敦行致远，止于至善”的宗旨，不断追求管理效率、产品品质、供应速度的至高境界，致力于打造“值得信赖的石材工程服务商”。公司全体同仁愿继续与广大石材客商和社会各界人士携手共进，为不断推进石材业的发展而努力，共同创造美好未来！</p>
+        <ul class="scope" data-reveal>
+          <li>大理石荒料贸易</li><li>大板批发</li><li>规格板及异型石材加工</li><li>工程服务</li>
+        </ul>
       </div>
     </div>
 
-    <div class="stats">
+    <div class="stats four">
       <div class="stat" data-reveal>
         <div class="n" data-count="2010" data-from="1990">2010</div>
-        <p class="l">年创立</p>
-        <p class="f">福建 · 南安官桥</p>
+        <p class="l">年 5 月创立</p>
+        <p class="f">福建 · 南安官桥南联工业区</p>
       </div>
-      <div class="stat" data-reveal style="--d:.1s">
-        <div class="n"><span data-count="60">60</span><small>万㎡</small></div>
-        <p class="l">大理石制品年产能</p>
-        <p class="f">2021 年改扩建后的设计产能；另有花岗岩制品约 10 万㎡</p>
+      <div class="stat" data-reveal style="--d:.08s">
+        <div class="n"><span data-count="5128">5128</span><small>万元</small></div>
+        <p class="l">注册资金</p>
+        <p class="f">集生产、销售、服务为一体</p>
       </div>
-      <div class="stat" data-reveal style="--d:.2s">
-        <div class="n"><span data-count="21">21</span><small>项</small></div>
-        <p class="l">专利</p>
-        <p class="f">石材幕墙组件、板材抛光装置等</p>
+      <div class="stat" data-reveal style="--d:.16s">
+        <div class="n"><span data-count="35">35</span><small>亩+</small></div>
+        <p class="l">占地总面积</p>
+        <p class="f">标准厂房与员工配套设施</p>
+      </div>
+      <div class="stat" data-reveal style="--d:.24s">
+        <div class="n"><span data-count="40">40</span><small>万㎡</small></div>
+        <p class="l">年生产加工能力</p>
+        <p class="f">规格板、异型石材与工程配套</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= 5. 光透 ================= -->
-<section class="lightstage dark" id="light" data-theme="dark">
-  <img class="ls-img ls-base" src="assets/backlit.jpg" alt="背光下的金贝壳石材">
-  <img class="ls-img ls-lit" src="assets/backlit.jpg" alt="" aria-hidden="true">
-  <div class="ls-glow"></div>
-  <div class="ls-shade"></div>
-  <div class="ls-copy">
-    <div class="wrap">
-      <p class="eyebrow" data-reveal>光透 · Translucence</p>
-      <h2 class="display" data-reveal style="--d:.1s">显现</h2>
-      <p class="en" data-reveal style="--d:.2s">appear</p>
-      <p class="lede" data-reveal style="--d:.3s">当光从背后穿过，暗处的纹理一层层亮起来。这是金贝壳最动人的一面。</p>
+<!-- ================= 宗旨 ================= -->
+<section class="origin dark" id="motto" data-theme="dark" data-progress="sticky">
+  <div class="sticky">
+    <div class="bg" role="img" aria-label="中凯石材厂区全景"></div>
+    <div class="shade"></div>
+    <div class="copy">
+      <p class="eyebrow" style="margin-bottom:28px">宗旨 · Our Creed</p>
+      <span class="line" data-at=".18">敦行致远，</span>
+      <span class="line" data-at=".32">止于至善。</span>
+      <p class="en" data-at=".46">Act with sincerity to go far; strive for the utmost good.</p>
+      <p class="lede" data-at=".56">不断追求管理效率、产品品质、供应速度的至高境界，<br>做值得信赖的石材工程服务商。</p>
     </div>
   </div>
-  <p class="ls-hint" id="lsHint"><i></i><span>移动光标，照亮石材</span></p>
 </section>
 
-<!-- ================= 6. 石材馆 ================= -->
+<!-- ================= 02 厂区展示 ================= -->
+<section class="factory dark sec" id="factory" data-theme="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div data-reveal>
+        <p class="eyebrow"><b>02</b>厂区展示 · Factory Environment</p>
+        <h2 class="display h2">南安官桥，<br>35 亩生产基地</h2>
+      </div>
+      <p class="lede" data-reveal style="--d:.1s">中凯生产基地位于福建省南安市官桥南联工业区，占地总面积超 35 亩，标准厂房设施，以及齐备的石材加工设备，各类员工配套设施。</p>
+    </div>
+  </div>
+  <figure class="pano" data-progress data-reveal>
+    <img src="assets/bro/factory-panorama.jpg" alt="中凯石材厂房全景：办公楼与印有 UNZK 标志的红色厂房" loading="lazy">
+    <figcaption>厂房全景 · Panorama</figcaption>
+  </figure>
+  <div class="wrap">
+    <div class="pair">
+      <figure class="ph" data-reveal><div class="fr"><img src="assets/bro/factory-office.jpg" alt="中凯石材办公楼" loading="lazy"></div><figcaption>办公楼</figcaption></figure>
+      <figure class="ph" data-reveal style="--d:.1s"><div class="fr"><img src="assets/bro/factory-corner.jpg" alt="中凯石材厂区一角，堆放的荒料" loading="lazy"></div><figcaption>厂区一角</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 资源储备 ================= -->
+<section class="reserve light sec" id="reserve" data-theme="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div data-reveal>
+        <p class="eyebrow"><b>03</b>资源储备 · Material Reserve</p>
+        <h2 class="display h2">世界各地的荒料，<br>长期库存</h2>
+      </div>
+      <p class="lede" data-reveal style="--d:.1s">公司长期从土耳其、意大利、巴西、印度、沙特及世界各国进口各种荒料，并长期库存大量荒料、大板现货，以满足市场以及各大工程用材的需求。</p>
+    </div>
+    <ul class="origins" data-reveal>
+      <li><b>土耳其</b><span>Turkey</span></li>
+      <li><b>意大利</b><span>Italy</span></li>
+      <li><b>巴西</b><span>Brazil</span></li>
+      <li><b>印度</b><span>India</span></li>
+      <li><b>沙特</b><span>Saudi Arabia</span></li>
+      <li><b>世界各国</b><span>Worldwide</span></li>
+    </ul>
+    <div class="bento">
+      <figure class="ph big" data-reveal><div class="fr"><img src="assets/bro/reserve-yard.jpg" alt="荒料堆场与龙门吊" loading="lazy"></div><figcaption>荒料堆场</figcaption></figure>
+      <figure class="ph" data-reveal style="--d:.08s"><div class="fr"><img src="assets/bro/reserve-slabs.jpg" alt="大板仓库里排列的大理石大板" loading="lazy"></div><figcaption>大板现货</figcaption></figure>
+      <figure class="ph" data-reveal style="--d:.16s"><div class="fr"><img src="assets/bro/reserve-blocks.jpg" alt="厂区里堆放的进口荒料" loading="lazy"></div><figcaption>进口荒料</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 · 常备石种 ================= -->
 <section class="library light" id="library" data-theme="light">
   <div class="wrap">
     <div class="lib-head">
       <div data-reveal>
-        <p class="eyebrow">石材馆 · Stone Library</p>
+        <p class="eyebrow">资源储备 · 常备石种</p>
         <h2 class="display h2">石材馆</h2>
-        <p class="en">Selected stones, in stock.</p>
+        <p class="en">Stones in stock.</p>
       </div>
       <div class="seg" id="seg" role="group" aria-label="按色系筛选" data-reveal style="--d:.1s">
         <span class="thumb" id="segThumb"></span>
@@ -764,50 +875,210 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<!-- ================= 7. 空间 ================= -->
-<div id="space">
-  <section class="space left dark" data-theme="dark" data-progress>
-    <div class="img" style="background-image:url(assets/living-light.jpg)" role="img" aria-label="金贝壳石材背景墙客厅"></div>
-    <div class="shade"></div>
-    <div class="copy"><div class="wrap"><div class="txt">
-      <p class="eyebrow" data-reveal>空间 · Spaces</p>
-      <h2 class="display h2" data-reveal style="--d:.1s">立于一面墙，<br>是整个空间的气度。</h2>
-      <p class="en" data-reveal style="--d:.2s">On a wall, it sets the bearing of the whole space.</p>
-    </div></div></div>
-  </section>
-  <section class="space right dark" data-theme="dark" data-progress>
-    <div class="img" style="background-image:url(assets/kitchen-woman.jpg)" role="img" aria-label="金贝壳石材厨房岛台"></div>
-    <div class="shade"></div>
-    <div class="copy"><div class="wrap"><div class="txt">
-      <h2 class="display h2" data-reveal>落于一方台，<br>是日常可触的风雅。</h2>
-      <p class="en" data-reveal style="--d:.1s">On a counter, an everyday elegance within reach.</p>
-    </div></div></div>
-  </section>
-  <section class="quote dark" data-theme="dark">
-    <div class="wrap">
-      <div class="frame" data-progress><img src="assets/hand.jpg" alt="手轻抚金贝壳台面" loading="lazy"></div>
-      <h2 class="display h2" data-reveal>让空间有值得细看的内涵</h2>
-      <p class="en" data-reveal style="--d:.1s">A space worth a closer look.</p>
+<!-- ================= 04 智能制造 · 生产规模 ================= -->
+<section class="mfg light sec" id="manufacture" data-theme="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div data-reveal>
+        <p class="eyebrow"><b>04</b>智能制造 · Process Scale</p>
+        <h2 class="display h2">生产规模</h2>
+        <p class="en">Imported equipment, 400,000 ㎡ a year.</p>
+      </div>
+      <div data-reveal style="--d:.1s">
+        <p class="lede">中凯拥有各种进口石材加工设备，年加工石材可达 400000 平方米。</p>
+        <ul class="equip">
+          <li>石材磨边机</li><li>自动抛光机</li><li>自动烘干机</li><li>全自动线条机</li><li>半自动线条机</li><li>红外线桥切机</li><li>电脑仿形切割机</li><li>石材切边机</li><li>手扶磨机</li>
+        </ul>
+      </div>
     </div>
-  </section>
-  <section class="projects dark" data-theme="dark">
-    <div class="wrap">
-      <div class="projects-head">
-        <div data-reveal>
-          <p class="eyebrow">工程案例 · Projects</p>
-          <h2 class="display h2">为高端酒店而作</h2>
+    <div class="mfg-grid">
+      <figure class="ph" data-reveal><div class="fr"><img src="assets/bro/mfg-saw.jpg" alt="大切：大型石材切割机" loading="lazy"></div><figcaption>大切</figcaption></figure>
+      <figure class="ph" data-reveal style="--d:.06s"><div class="fr"><img src="assets/bro/mfg-polish.jpg" alt="自动抛光机" loading="lazy"></div><figcaption>自动抛光机</figcaption></figure>
+      <figure class="ph" data-reveal style="--d:.12s"><div class="fr"><img src="assets/bro/mfg-hand.jpg" alt="手加工区：工人手工加工石材线条" loading="lazy"></div><figcaption>手加工区</figcaption></figure>
+      <figure class="ph" data-reveal style="--d:.18s"><div class="fr"><img src="assets/bro/mfg-layout.jpg" alt="排版区：石材板材在地面试排" loading="lazy"></div><figcaption>排版区</figcaption></figure>
+    </div>
+    <div class="bigstat" data-reveal>
+      <div class="n"><span data-count="400000" data-from="0">400000</span><small>㎡</small></div>
+      <p>年加工石材</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 智能制造 · 智能智造 ================= -->
+<section class="craft light" id="smart" data-theme="light">
+  <div class="wrap">
+    <div class="craft-head">
+      <div data-reveal>
+        <p class="eyebrow">智能制造 · Automated Equipment</p>
+        <h2 class="display h2">所见即所得</h2>
+        <p class="en">What you see is what you get.</p>
+      </div>
+      <div data-reveal style="--d:.1s">
+        <p class="lede">中凯拥有世界上先进的智能加工中心，拥有包括五轴智能雕刻机、水刀切割机、CNC 雕刻机等各类专业设备。加上生产加工的智能制造软件体系，实现从石材数字化到产品虚拟化体验到生产加工成品，实现所见即所得的石材智能加工。</p>
+        <ul class="flow"><li>石材扫描</li><li>智能排版</li><li>智能加工</li></ul>
+      </div>
+    </div>
+
+    <div class="craft-grid">
+      <div class="craft-steps">
+        <article class="step active" data-step="0">
+          <span class="num">01</span>
+          <h3 class="h3">石材扫描</h3><p class="en">Stone Scanning</p>
+          <p class="lede">石材扫描仪（数据采集）：把每一块大板的纹理与尺寸变成数据，石材从这里开始数字化。</p>
+          <img class="m-img" src="assets/bro/smart-scan.jpg" alt="石材扫描仪" loading="lazy">
+        </article>
+        <article class="step" data-step="1">
+          <span class="num">02</span>
+          <h3 class="h3">智能排版</h3><p class="en">Smart Nesting</p>
+          <p class="lede">智能排版系统：在加工之前，先在系统里排好纹理、看到成品效果，即产品的虚拟化体验。</p>
+          <img class="m-img contain" src="assets/bro/smart-nesting.jpg" alt="智能排版系统：扫描大板、排版、成品效果示意" loading="lazy">
+        </article>
+        <article class="step" data-step="2">
+          <span class="num">03</span>
+          <h3 class="h3">智能加工</h3><p class="en">Smart Machining</p>
+          <p class="lede">智能设备（桥切机）与五轴智能雕刻机、水刀切割机、CNC 雕刻机等专业设备，按排版结果加工成品。</p>
+          <img class="m-img" src="assets/bro/smart-bridge.jpg" alt="智能设备：桥切机" loading="lazy">
+        </article>
+        <article class="step" data-step="3">
+          <span class="num">04</span>
+          <h3 class="h3">智能化车间</h3><p class="en">Smart Workshop</p>
+          <p class="lede">高度智能化生产车间，配合智能制造软件体系，实现所见即所得的石材智能加工。</p>
+          <img class="m-img" src="assets/bro/smart-workshop.jpg" alt="高度智能化生产车间" loading="lazy">
+        </article>
+      </div>
+      <div class="craft-visual" aria-hidden="true">
+        <div class="cv-sticky" id="cv">
+          <img class="on" src="assets/bro/smart-scan.jpg" alt="">
+          <img class="contain" src="assets/bro/smart-nesting.jpg" alt="">
+          <img src="assets/bro/smart-bridge.jpg" alt="">
+          <img src="assets/bro/smart-workshop.jpg" alt="">
+          <span class="cv-index" id="cvIndex">01 / 04</span>
         </div>
-        <p class="lede" data-reveal style="--d:.1s">自 2011 年设立工程事业部，在深圳、杭州设有办事处，主要承接高端酒店与精装项目，参与工程招投标 50 余次。</p>
-      </div>
-      <div class="proj-grid">
-        <!-- 案例占位：替换 background-image、项目名、城市与年份 -->
-        <article class="proj" data-reveal><div class="bg" style="background-image:url(assets/living.jpg)"></div><span class="ph">案例待补充</span><div class="cap"><b>酒店项目 · 名称待补充</b><span>城市 · 年份 · 用材</span></div></article>
-        <article class="proj" data-reveal style="--d:.08s"><div class="bg" style="background-image:url(assets/kitchen.jpg)"></div><span class="ph">案例待补充</span><div class="cap"><b>酒店项目 · 名称待补充</b><span>城市 · 年份 · 用材</span></div></article>
-        <article class="proj" data-reveal style="--d:.16s"><div class="bg" style="background-image:url(assets/living-light.jpg)"></div><span class="ph">案例待补充</span><div class="cap"><b>精装项目 · 名称待补充</b><span>城市 · 年份 · 用材</span></div></article>
       </div>
     </div>
-  </section>
-</div>
+  </div>
+</section>
+
+<!-- ================= 05 企业资质 ================= -->
+<section class="quals light sec" id="qualification" data-theme="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div data-reveal>
+        <p class="eyebrow"><b>05</b>企业资质 · Certificates</p>
+        <h2 class="display h2">企业资质</h2>
+      </div>
+      <p class="lede" data-reveal style="--d:.1s">营业执照、开户许可证，以及职业健康安全管理体系、质量管理体系认证证书。点击可查看大图。</p>
+    </div>
+    <div class="certs" data-gallery="certs">
+      <button class="cert" type="button" data-reveal data-src="assets/bro/cert-license.jpg" data-cap="营业执照"><span class="paper"><img src="assets/bro/cert-license.jpg" alt="营业执照" loading="lazy"></span><b>营业执照</b><small>泉州中凯石材有限公司</small></button>
+      <button class="cert" type="button" data-reveal style="--d:.06s" data-src="assets/bro/cert-account.jpg" data-cap="开户许可证"><span class="paper"><img src="assets/bro/cert-account.jpg" alt="开户许可证" loading="lazy"></span><b>开户许可证</b><small>基本存款账户</small></button>
+      <button class="cert" type="button" data-reveal style="--d:.12s" data-src="assets/bro/cert-ohsms.jpg" data-cap="职业健康安全管理体系认证证书 · GB/T 28001-2001"><span class="paper"><img src="assets/bro/cert-ohsms.jpg" alt="职业健康安全管理体系认证证书" loading="lazy"></span><b>职业健康安全管理体系认证</b><small>GB/T 28001-2001</small></button>
+      <button class="cert" type="button" data-reveal style="--d:.18s" data-src="assets/bro/cert-qms.jpg" data-cap="质量管理体系认证证书 · GB/T 19001-2008 / ISO 9001:2008"><span class="paper"><img src="assets/bro/cert-qms.jpg" alt="质量管理体系认证证书" loading="lazy"></span><b>质量管理体系认证</b><small>GB/T 19001-2008 / ISO 9001:2008</small></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 企业荣誉 ================= -->
+<section class="honors dark sec" id="honors" data-theme="dark">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><b>06</b>企业荣誉 · Honors</p>
+    <div class="honor-top">
+      <div class="patent-lead" data-reveal>
+        <div class="bignum"><span data-count="9" data-from="0">9</span></div>
+        <h2 class="display h3">国家级专利证书</h2>
+        <p class="lede">拥有石材工程应用专利技术。</p>
+      </div>
+      <div class="patents" data-gallery="patents">
+        <button type="button" data-reveal data-src="assets/bro/patent-1.jpg" data-cap="实用新型专利证书 · 1 / 9"><img src="assets/bro/patent-1.jpg" alt="实用新型专利证书 1" loading="lazy"></button>
+        <button type="button" data-reveal style="--d:.04s" data-src="assets/bro/patent-2.jpg" data-cap="实用新型专利证书 · 2 / 9"><img src="assets/bro/patent-2.jpg" alt="实用新型专利证书 2" loading="lazy"></button>
+        <button type="button" data-reveal style="--d:.08s" data-src="assets/bro/patent-3.jpg" data-cap="实用新型专利证书 · 3 / 9"><img src="assets/bro/patent-3.jpg" alt="实用新型专利证书 3" loading="lazy"></button>
+        <button type="button" data-reveal style="--d:.12s" data-src="assets/bro/patent-4.jpg" data-cap="实用新型专利证书 · 4 / 9"><img src="assets/bro/patent-4.jpg" alt="实用新型专利证书 4" loading="lazy"></button>
+        <button type="button" data-reveal style="--d:.16s" data-src="assets/bro/patent-5.jpg" data-cap="实用新型专利证书 · 5 / 9"><img src="assets/bro/patent-5.jpg" alt="实用新型专利证书 5" loading="lazy"></button>
+        <button type="button" data-reveal style="--d:.2s" data-src="assets/bro/patent-6.jpg" data-cap="实用新型专利证书 · 6 / 9"><img src="assets/bro/patent-6.jpg" alt="实用新型专利证书 6" loading="lazy"></button>
+        <button type="button" data-reveal style="--d:.24s" data-src="assets/bro/patent-7.jpg" data-cap="实用新型专利证书 · 7 / 9"><img src="assets/bro/patent-7.jpg" alt="实用新型专利证书 7" loading="lazy"></button>
+        <button type="button" data-reveal style="--d:.28s" data-src="assets/bro/patent-8.jpg" data-cap="实用新型专利证书 · 8 / 9"><img src="assets/bro/patent-8.jpg" alt="实用新型专利证书 8" loading="lazy"></button>
+        <button type="button" data-reveal style="--d:.32s" data-src="assets/bro/patent-9.jpg" data-cap="实用新型专利证书 · 9 / 9"><img src="assets/bro/patent-9.jpg" alt="实用新型专利证书 9" loading="lazy"></button>
+      </div>
+    </div>
+    <div class="honor-list" data-gallery="honors">
+      <button class="hon" type="button" data-reveal data-src="assets/bro/honor-vp.jpg" data-cap="室内装饰材协会副会长 · 林晓东 · 2018.9"><span class="fr"><img src="assets/bro/honor-vp.jpg" alt="室内装饰材协会副会长奖杯" loading="lazy"></span><b>室内装饰材协会副会长</b><small>林晓东 · 2018.9</small></button>
+      <button class="hon" type="button" data-reveal style="--d:.06s" data-src="assets/bro/honor-director.jpg" data-cap="南安市石材协会 · 第五届理事会理事"><span class="fr"><img src="assets/bro/honor-director.jpg" alt="南安市石材协会理事奖牌" loading="lazy"></span><b>石材协会理事</b><small>南安市石材协会 · 第五届理事会</small></button>
+      <button class="hon" type="button" data-reveal style="--d:.12s" data-src="assets/bro/honor-master.jpg" data-cap="荣誉证书 · 南安市工艺美术大师（石材）"><span class="fr"><img src="assets/bro/honor-master.jpg" alt="南安市工艺美术大师（石材）荣誉证书" loading="lazy"></span><b>荣誉证书</b><small>南安市工艺美术大师（石材）</small></button>
+      <button class="hon" type="button" data-reveal style="--d:.18s" data-src="assets/bro/honor-donate.jpg" data-cap="捐资助学 · 大爱无疆"><span class="fr"><img src="assets/bro/honor-donate.jpg" alt="捐资助学 大爱无疆 牌匾" loading="lazy"></span><b>捐资助学</b><small>大爱无疆</small></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 合作伙伴 ================= -->
+<section class="partners light sec" id="partners" data-theme="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div data-reveal>
+        <p class="eyebrow"><b>07</b>合作伙伴 · Enterprise Service Partners</p>
+        <h2 class="display h2">企业服务<br>部分合作商</h2>
+      </div>
+      <p class="lede" data-reveal style="--d:.1s">以下为中凯企业服务的部分合作商，排名不分先后。</p>
+    </div>
+    <ul class="logos" data-reveal>
+      <li><img src="assets/bro/partner-01.jpg" alt="保利地产" loading="lazy"></li>
+      <li><img src="assets/bro/partner-02.jpg" alt="世茂" loading="lazy"></li>
+      <li><img src="assets/bro/partner-03.jpg" alt="华润置地" loading="lazy"></li>
+      <li><img src="assets/bro/partner-04.jpg" alt="万达集团" loading="lazy"></li>
+      <li><img src="assets/bro/partner-05.jpg" alt="富力地产" loading="lazy"></li>
+      <li><img src="assets/bro/partner-06.jpg" alt="绿城集团" loading="lazy"></li>
+      <li><img src="assets/bro/partner-07.jpg" alt="中海地产" loading="lazy"></li>
+      <li><img src="assets/bro/partner-08.jpg" alt="招商蛇口" loading="lazy"></li>
+      <li><img src="assets/bro/partner-09.jpg" alt="融创" loading="lazy"></li>
+      <li><img src="assets/bro/partner-10.jpg" alt="厦门路桥集团" loading="lazy"></li>
+      <li><img src="assets/bro/partner-11.jpg" alt="石榴集团" loading="lazy"></li>
+      <li><img src="assets/bro/partner-12.jpg" alt="嘉里建设" loading="lazy"></li>
+      <li><img src="assets/bro/partner-13.jpg" alt="建发房产" loading="lazy"></li>
+      <li><img src="assets/bro/partner-14.jpg" alt="龙湖地产" loading="lazy"></li>
+      <li><img src="assets/bro/partner-15.jpg" alt="深圳园林" loading="lazy"></li>
+      <li><img src="assets/bro/partner-16.jpg" alt="旭辉集团" loading="lazy"></li>
+      <li><img src="assets/bro/partner-17.jpg" alt="新城控股" loading="lazy"></li>
+      <li><img src="assets/bro/partner-18.jpg" alt="阳光城" loading="lazy"></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 08 酒店工程案例 ================= -->
+<section class="cases dark sec" id="cases" data-theme="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div data-reveal>
+        <p class="eyebrow"><b>08</b>酒店工程案例 · Hotel Projects</p>
+        <h2 class="display h2">为星级酒店而作</h2>
+        <p class="en">Hotel stone engineering expert.</p>
+      </div>
+      <p class="lede" data-reveal style="--d:.1s">公司每年参与建设多个星级酒店，其中包括淮北矿业大厦、陕西国宾馆等鲁班奖项目。点击案例查看更多现场照片。</p>
+    </div>
+    <h3 class="cases-sub" data-reveal>酒店工程项目</h3>
+    <div class="case-grid hotels" id="hotelGrid"></div>
+    <h3 class="cases-sub" data-reveal>其他类型工程</h3>
+    <div class="case-grid others" id="otherGrid"></div>
+
+    <div class="plist" data-reveal>
+      <div>
+        <p class="eyebrow">酒店工程项目</p>
+        <ul><li>惠州好益康酒店</li><li>西安大雁塔假日酒店</li><li>成都高新皇冠假日酒店</li><li>黄山轩辕宾馆</li><li>郑州希尔顿酒店</li><li>江西嘉莱特花园国际酒店</li><li>银川 JW 万豪酒店</li></ul>
+      </div>
+      <div>
+        <p class="eyebrow">其他类型工程</p>
+        <ul><li>深业中城大厦</li><li>前海嘉里中心</li><li>深圳国信金融中心</li><li>深圳创益科技园</li><li>深圳同方信息港</li><li>深圳恒裕滨城</li><li>深圳半岛城邦</li><li>福州嘉里樟岚项目</li><li>福州嘉里江上图商务中心</li></ul>
+      </div>
+      <div>
+        <p class="eyebrow">鲁班奖项目</p>
+        <ul><li>淮北矿业大厦</li><li>陕西国宾馆</li></ul>
+      </div>
+    </div>
+
+    <div class="cases-quote" data-reveal>
+      <p class="display">中凯，让石材想象变得具象</p>
+      <p class="en">Let stone imagination become concrete.</p>
+    </div>
+  </div>
+</section>
 
 <!-- ================= 创始人 ================= -->
 <section class="founder dark" id="founder" data-theme="dark">
@@ -880,10 +1151,10 @@ footer a:hover{color:var(--ink)}
       <span class="brand-mark">UNZK</span>
       <span class="brand-cn">中凯石材</span>
     </div>
-    <p class="slogan" data-reveal style="--d:.12s">值得信赖的 · 石材工程服务商</p>
-    <span class="caps" data-reveal style="--d:.2s">Trusted Stone Engineering Service Provider</span>
+    <p class="slogan" data-reveal style="--d:.12s">酒店石材工程专家 · 石材一体化服务商</p>
+    <span class="caps" data-reveal style="--d:.2s">Stone Integration Service Provider</span>
     <div class="facts" data-reveal style="--d:.3s">
-      <span>2010 年创立</span><span>工程招投标 50 余次</span><span>纳税信用 A 级</span>
+      <span>2010 年创立</span><span>年加工 40 万㎡</span><span>9 项国家级专利</span><span>敦行致远 · 止于至善</span>
     </div>
   </div>
 </section>
@@ -965,7 +1236,7 @@ footer a:hover{color:var(--ink)}
 <footer>
   <div class="wrap">
     <span>© 2026 泉州中凯石材有限公司</span>
-    <nav aria-label="页脚导航"><a href="#library">石材馆</a><a href="#craft">工艺</a><a href="#space">空间</a><a href="#founder">创始人</a><a href="#contact">联系</a></nav>
+    <nav aria-label="页脚导航"><a href="#about">企业简介</a><a href="#factory">厂区展示</a><a href="#reserve">资源储备</a><a href="#manufacture">智能制造</a><a href="#qualification">企业资质</a><a href="#honors">企业荣誉</a><a href="#partners">合作伙伴</a><a href="#cases">工程案例</a><a href="#contact">联系</a></nav>
   </div>
 </footer>
 
@@ -1002,6 +1273,42 @@ footer a:hover{color:var(--ink)}
   </div>
 </div>
 
+<!-- 工程案例详情 -->
+<div class="sm" id="caseModal" hidden role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+  <div class="sm-scrim" data-close></div>
+  <div class="sm-panel cm-panel">
+    <button class="sm-close" type="button" data-close aria-label="关闭"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    <div class="cm-media">
+      <div class="cm-main" id="cmMain"><img src="" alt=""></div>
+      <div class="cm-thumbs" id="cmThumbs"></div>
+    </div>
+    <div class="sm-body">
+      <p class="eyebrow" id="cmType"></p>
+      <h2 class="display h2" id="cmTitle"></h2>
+      <p class="en" id="cmEn"></p>
+      <dl>
+        <dt>地址</dt><dd id="cmCity"></dd>
+        <dt>应用</dt><dd>室内石材</dd>
+        <dt>部位</dt><dd id="cmParts"></dd>
+      </dl>
+      <p class="lede">中凯为该项目提供石材供应与工程服务。图片来自《中凯石材简介》。</p>
+      <div class="actions">
+        <button class="btn btn-ink" type="button" id="cmAsk">咨询类似项目</button>
+        <button class="btn btn-line" type="button" data-close>返回案例</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 证书 / 专利 / 荣誉 大图 -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+  <div class="sm-scrim" data-close></div>
+  <figure class="lb-fig"><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav lb-prev" type="button" aria-label="上一张"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="lb-nav lb-next" type="button" aria-label="下一张"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="sm-close" type="button" data-close aria-label="关闭"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+</div>
+
 <script>
 /* =========================================================
    石材数据 —— 替换图片：把 img 改成实拍图路径即可（如 assets/stones/cyprus-grey.jpg）
@@ -1009,7 +1316,7 @@ footer a:hover{color:var(--ink)}
    swatch: 没有实拍图时，按 [底色, 纹路色] 生成示意纹理
    ========================================================= */
 const STONES = [
-  { id:'golden-shell', name:'金贝壳', en:'Golden Shell', tone:'gold', featured:true, img:'assets/slab.jpg',
+  { id:'golden-shell', name:'金贝壳', en:'Golden Shell', tone:'gold', img:'assets/slab.jpg',
     origin:'待补充', uses:['背景墙','岛台台面','透光装饰','酒店大堂'],
     desc:'暖金色底子里嵌着贝壳化石的纹理，孔隙自然，背光时透出琥珀色。品牌片的主角。' },
   { id:'jinye', name:'金叶米黄', en:'Golden Leaf Beige', tone:'gold', swatch:['#D6B984','#F3E4C2'], origin:'待补充', uses:['地面','墙面','台面'], desc:'暖金偏黄的底色，纹路柔和，适合营造温暖的公共空间。' },
@@ -1027,6 +1334,30 @@ const STONES = [
   { id:'volcanic', name:'意大利火山岩', en:'Italian Volcanic', tone:'grey', swatch:['#5D5751','#8E867B'], porous:true, origin:'意大利', uses:['外立面','地面','景观'], desc:'深灰多孔，质感粗犷。' }
 ];
 const TONE_NAME = { gold:'暖金', beige:'米黄', grey:'灰色系' };
+
+/* =========================================================
+   工程案例 —— 内容来自《中凯石材简介》宣传册
+   ========================================================= */
+const B = 'assets/bro/';
+const CASES = [
+  // 第一张图作封面；酒店卡片 1、2、6、7 为横版大图，3–5 为竖版
+  { type:'hotel', name:'惠州好益康酒店', en:'Huizhou Haoyikang Hotel', city:'广东 · 惠州', parts:'大堂、电梯厅等', imgs:['case-huizhou-2','case-huizhou-1','case-huizhou-3','case-huizhou-4'] },
+  { type:'hotel', name:'银川万豪酒店', en:'JW Marriott Hotel Yinchuan', city:'宁夏 · 银川', parts:'大堂、公共区域、卫生间等', imgs:['case-yinchuan-2','case-yinchuan-1','case-yinchuan-3'] },
+  { type:'hotel', name:'新希望高新皇冠假日酒店', en:'Crowne Plaza Hotel', city:'四川 · 成都', parts:'大堂、电梯厅等', imgs:['case-chengdu-1'] },
+  { type:'hotel', name:'郑州希尔顿酒店', en:'Hilton Zhengzhou', city:'河南 · 郑州', parts:'大堂、电梯厅等', imgs:['case-zhengzhou-1','case-zhengzhou-2','case-zhengzhou-3'] },
+  { type:'hotel', name:'黄山轩辕国际大酒店', en:'Huangshan Xuanyuan International Hotel', city:'安徽 · 黄山', parts:'大堂、电梯厅等', imgs:['case-huangshan-2','case-huangshan-1','case-huangshan-3'] },
+  { type:'hotel', name:'大雁塔假日酒店', en:'Dayan Pagoda Holiday Inn', city:'陕西 · 西安', parts:'大堂、电梯厅等', imgs:['case-xian-1','case-xian-2','case-xian-3'] },
+  { type:'hotel', name:'嘉莱特花园国际酒店', en:'Galactic Garden International Hotel', city:'江西 · 南昌', parts:'大堂、电梯厅、卫生间等', imgs:['case-nanchang-1','case-nanchang-2','case-nanchang-3','case-nanchang-4'] },
+  { type:'other', name:'深业中城大厦', en:'Shenye Zhongcheng Building', city:'广东 · 深圳', parts:'大堂、公共区域', imgs:['case-shenye-1','case-shenye-2','case-shenye-3','case-shenye-4'] },
+  { type:'other', name:'深圳前海嘉里中心', en:'Kerry Center Qianhai, Shenzhen', city:'广东 · 深圳', parts:'大堂、公共区域', imgs:['case-qianhai-1'] },
+  { type:'other', name:'深圳国信金融大厦', en:'Shenzhen Guoxin Financial Building', city:'广东 · 深圳', parts:'大堂、公共区域', imgs:['case-guoxin-1','case-guoxin-2'] },
+  { type:'other', name:'深圳创益科技园', en:'Shenzhen Chuangyi Science Park', city:'广东 · 深圳', parts:'大堂、公共区域', imgs:['case-chuangyi-1'] },
+  { type:'other', name:'深圳同方信息港', en:'Shenzhen Tongfang Information Port', city:'广东 · 深圳', parts:'大堂、公共区域', imgs:['case-tongfang-1'] },
+  { type:'other', name:'深圳恒裕滨城', en:'Shenzhen Hengyu Bincheng', city:'广东 · 深圳', parts:'大堂、公共区域', imgs:['case-hengyu-1'] },
+  { type:'other', name:'深圳半岛城邦', en:'Shenzhen Peninsula Estate', city:'广东 · 深圳', parts:'大堂、公共区域', imgs:['case-bandao-1'] },
+  { type:'other', name:'华为中原区域总部', en:'Huawei Central China Regional Headquarters', city:'河南 · 郑州', parts:'大堂、公共区域', imgs:['case-huawei-1'] },
+  { type:'other', name:'福州嘉里江上图商务中心', en:'Fuzhou Kerry Jiangtu Business Center', city:'福建 · 福州', parts:'大堂、公共区域', imgs:['case-fuzhou-1'] }
+];
 
 (() => {
   const $ = (s, r=document) => r.querySelector(s);
@@ -1197,19 +1528,25 @@ const TONE_NAME = { gold:'暖金', beige:'米黄', grey:'灰色系' };
     a.onfinish = () => { film.hidden = true; a.cancel(); film.querySelector('.sm-scrim').getAnimations().forEach(x=>x.cancel()); document.documentElement.classList.remove('lock'); $('#playFilm').focus(); };
   }
   film.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeFilm(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') { closeStone(); closeFilm(); closeMenu(); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { closeStone(); closeFilm(); closeMenu(); } });   // 案例与大图弹层的 Esc 在下方各自处理
 
-  /* ---------- Hero 视频：循环 3.0s–20.6s ---------- */
-  const hv = $('#heroVideo');
-  const LOOP_A = 3.0, LOOP_B = 20.6;
-  if (reduced) { hv.removeAttribute('autoplay'); hv.pause(); }
-  else {
-    hv.addEventListener('loadedmetadata', () => { hv.currentTime = LOOP_A; hv.play().catch(()=>{}); });
-    hv.addEventListener('timeupdate', () => { if (hv.currentTime >= LOOP_B || hv.currentTime < LOOP_A - .5) hv.currentTime = LOOP_A; });
-    hv.addEventListener('playing', () => { $('.hero-poster').style.opacity = 0; });
-    // 离开视口时暂停，省电
-    new IntersectionObserver(([en]) => { en.isIntersecting ? hv.play().catch(()=>{}) : hv.pause(); }).observe($('.hero'));
+  /* ---------- 首屏轮播：每 6 秒切换；点进度条可随时跳转（打断当前计时） ---------- */
+  const slides = $$('.hero-slide'), dots = $$('#heroDots button'), heroCap = $('#heroCap');
+  const SLIDE_MS = 6000; let slideAt = 0, slideTimer = 0, heroVisible = true;
+  document.documentElement.style.setProperty('--slide', SLIDE_MS + 'ms');
+  function showSlide(n){
+    slideAt = (n + slides.length) % slides.length;
+    slides.forEach((s,k) => s.classList.toggle('on', k === slideAt));
+    dots.forEach((d,k) => { d.classList.remove('on'); d.classList.toggle('done', k < slideAt); });
+    void dots[slideAt].offsetWidth; dots[slideAt].classList.add('on');   // 重新开始进度动画
+    heroCap.textContent = slides[slideAt].dataset.cap;
+    const next = slides[(slideAt + 1) % slides.length].querySelector('img'); next.loading = 'eager';   // 预载下一张
+    clearTimeout(slideTimer);
+    if (heroVisible && !reduced) slideTimer = setTimeout(() => showSlide(slideAt + 1), SLIDE_MS);
   }
+  dots.forEach((d,k) => d.addEventListener('click', () => showSlide(k)));
+  new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; heroVisible ? showSlide(slideAt) : clearTimeout(slideTimer); }).observe($('.hero'));
+  if (reduced) dots.forEach(d => d.classList.add('done'));
 
   /* ---------- 移动端菜单 ---------- */
   const menuBtn = $('#menuBtn'), sheet = $('#sheet');
@@ -1267,39 +1604,109 @@ const TONE_NAME = { gold:'暖金', beige:'米黄', grey:'灰色系' };
   const timeline = $('#timeline'), tlItems = $$('.tl', timeline);
   const tlVertical = matchMedia('(max-width: 860px)');
 
-  /* ---------- 光透：光斑用弹簧跟随指针；无指针时由滚动驱动 ---------- */
-  const stage = $('#light'), hint = $('#lsHint span');
-  const canHover = matchMedia('(hover: hover)').matches;
-  if (!canHover) hint.textContent = '滑动页面，光会穿过石材';
-  const light = makeSpring({ response:.45, damping:1 });
-  let pointerAt = 0, px = .62, py = .5, pr = 1;
-  light.set([.3, .5, .7]);
-  light.onUpdate(([x,y,r]) => {
-    stage.style.setProperty('--x', (x*100).toFixed(2)+'%');
-    stage.style.setProperty('--y', (y*100).toFixed(2)+'%');
-    stage.style.setProperty('--r', (r*30).toFixed(2)+'vmax');
-  });
-  stage.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    const r = stage.getBoundingClientRect();
-    pointerAt = performance.now();
-    light.to([(e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height, 1]);
-  });
-  stage.addEventListener('pointerleave', () => { pointerAt = 0; updateScroll(); });
+  /* ---------- 工程案例：卡片 + 详情弹层 ---------- */
+  const caseCard = (c, i) => `
+    <button class="case" type="button" data-case="${i}" data-reveal style="--d:${(i%3)*.06}s" aria-label="查看${c.name}">
+      <img src="${B}${c.imgs[0]}.jpg" alt="${c.name}" loading="lazy">
+      ${c.imgs.length > 1 ? `<span class="more" aria-hidden="true">${c.imgs.length}</span>` : ''}
+      <span class="cap"><b>${c.name}</b><span class="en">${c.en}</span><span class="city">${c.city}</span></span>
+    </button>`;
+  $('#hotelGrid').innerHTML = CASES.map((c,i) => c.type==='hotel' ? caseCard(c,i) : '').join('');
+  $('#otherGrid').innerHTML = CASES.map((c,i) => c.type==='other' ? caseCard(c,i) : '').join('');
+  $$('.case').forEach(el => io.observe(el));   // 卡片是脚本生成的，补上进入动效
 
-  /* ---------- 滚动驱动：进度变量、横向长卷、起源逐行、导航主题 ---------- */
+  // 通用：从缩略图原位展开的弹层（FLIP），关闭时原路收回；动画可被中途打断
+  function flipModal(root, panel, getFrom){
+    const scrim = $('.sm-scrim', root); let anim = null, sAnim = null, origin = null, finalRect = null;
+    return {
+      get open(){ return !root.hidden; },
+      show(fromEl){
+        origin = fromEl;
+        const wasAnimating = !!anim; const start = wasAnimating ? getComputedStyle(panel).transform : null;
+        root.hidden = false; document.documentElement.classList.add('lock');
+        anim?.cancel(); sAnim?.cancel();
+        finalRect = panel.getBoundingClientRect();
+        const from = getFrom(fromEl).getBoundingClientRect(), dur = reduced ? 220 : 600;
+        anim = panel.animate(reduced ? [{opacity:0},{opacity:1}]
+          : [{transform: start && start!=='none' ? start : boxTransform(from, finalRect), opacity:.9},{transform:'none', opacity:1}], { duration:dur, easing:EASE });
+        sAnim = scrim.animate([{opacity:+getComputedStyle(scrim).opacity || 0},{opacity:1}], { duration:dur*.7, easing:'ease-out' });
+        anim.onfinish = () => { anim = null; };
+        setTimeout(() => $('.sm-close', root).focus({ preventScroll:true }), 30);
+      },
+      hide(){
+        if (root.hidden) return;
+        const cur = getComputedStyle(panel).transform; anim?.cancel(); sAnim?.cancel();
+        const to = origin ? getFrom(origin).getBoundingClientRect() : null, dur = reduced ? 200 : 480;
+        const end = (to && !reduced && to.bottom>0 && to.top<innerHeight) ? boxTransform(to, finalRect) : 'scale(.96)';
+        anim = panel.animate(reduced ? [{opacity:1},{opacity:0}]
+          : [{transform: cur==='none'?'none':cur, opacity:1},{transform:end, opacity:1, offset:.82},{transform:end, opacity:0}], { duration:dur, easing:EASE, fill:'forwards' });
+        sAnim = scrim.animate([{opacity:1},{opacity:0}], { duration:dur, easing:'ease-out', fill:'forwards' });
+        anim.onfinish = () => { root.hidden = true; anim.cancel(); sAnim.cancel(); anim = null; document.documentElement.classList.remove('lock'); origin?.focus({ preventScroll:true }); };
+      }
+    };
+  }
+
+  const cmodal = $('#caseModal'), cmMain = $('#cmMain'), cmThumbs = $('#cmThumbs');
+  const caseCtl = flipModal(cmodal, $('.sm-panel', cmodal), el => el);
+  function setCaseImg(c, k){
+    const img = $('img', cmMain);
+    img.style.opacity = 0;
+    const n = new Image(); n.src = `${B}${c.imgs[k]}.jpg`; n.alt = c.name;
+    (n.decode ? n.decode() : Promise.resolve()).catch(()=>{}).then(() => { img.src = n.src; img.alt = n.alt; img.style.opacity = 1; });
+    $$('button', cmThumbs).forEach((b,j) => b.setAttribute('aria-current', String(j===k)));
+  }
+  function openCase(i, card){
+    const c = CASES[i];
+    $('#cmType').textContent = c.type === 'hotel' ? '酒店工程项目' : '其他类型工程';
+    $('#cmTitle').textContent = c.name;
+    $('#cmEn').textContent = c.en;
+    $('#cmCity').textContent = c.city;
+    $('#cmParts').textContent = c.parts;
+    $('img', cmMain).src = `${B}${c.imgs[0]}.jpg`; $('img', cmMain).alt = c.name; $('img', cmMain).style.opacity = 1;
+    cmThumbs.innerHTML = c.imgs.map((s,k) => `<button type="button" aria-label="第 ${k+1} 张" aria-current="${k===0}"><img src="${B}${s}.jpg" alt=""></button>`).join('');
+    $$('button', cmThumbs).forEach((b,k) => b.addEventListener('click', () => setCaseImg(c, k)));
+    caseCtl.show(card);
+  }
+  $('#cases').addEventListener('click', e => { const c = e.target.closest('.case'); if (c) openCase(+c.dataset.case, c); });
+  cmodal.addEventListener('click', e => { if (e.target.closest('[data-close]')) caseCtl.hide(); });
+  $('#cmAsk').addEventListener('click', () => {
+    $('#f-note').value = `想了解与「${$('#cmTitle').textContent}」类似的项目。`;
+    caseCtl.hide();
+    setTimeout(() => $('#contact').scrollIntoView({ behavior: reduced?'auto':'smooth' }), reduced?0:300);
+  });
+
+  /* ---------- 证书 / 专利 / 荣誉：大图浏览（左右切换） ---------- */
+  const lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap'), lbFig = $('.lb-fig', lb);
+  const lbCtl = flipModal(lb, lbFig, el => $('img', el));
+  let lbList = [], lbAt = 0;
+  function lbSet(k){
+    lbAt = (k + lbList.length) % lbList.length;
+    const el = lbList[lbAt]; lbImg.src = el.dataset.src; lbImg.alt = el.dataset.cap; lbCap.textContent = el.dataset.cap;
+    $$('.lb-nav', lb).forEach(b => b.hidden = lbList.length < 2);
+  }
+  $$('[data-gallery]').forEach(g => g.addEventListener('click', e => {
+    const el = e.target.closest('[data-src]'); if (!el) return;
+    lbList = $$('[data-src]', g); lbSet(lbList.indexOf(el));
+    // 等大图解码出尺寸后再测量终点，展开动画才不会从 0 尺寸算起
+    (lbImg.decode ? lbImg.decode() : Promise.resolve()).catch(()=>{}).then(() => lbCtl.show(el));
+  }));
+  lb.addEventListener('click', e => {
+    if (e.target.closest('.lb-prev')) return lbSet(lbAt - 1);
+    if (e.target.closest('.lb-next')) return lbSet(lbAt + 1);
+    if (e.target.closest('[data-close]')) lbCtl.hide();
+  });
+  addEventListener('keydown', e => {
+    if (lbCtl.open && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) lbSet(lbAt + (e.key === 'ArrowRight' ? 1 : -1));
+    if (e.key === 'Escape') { caseCtl.hide(); lbCtl.hide(); }
+  });
+
+  /* ---------- 滚动驱动：进度变量、宗旨逐行、导航主题 ---------- */
   const nav = $('#nav');
   const progressEls = $$('[data-progress]');
-  const texSec = $('#texture'), track = $('#track'), texFigs = $$('.tex', track);
-  const origin = $('#origin'), originParts = $$('[data-at]', origin);
+  const origin = $('#motto'), originParts = $$('[data-at]', origin);
   const themed = $$('[data-theme]');
   const navLinks = $$('.nav-links a');
   const linkTargets = navLinks.map(a => $(a.getAttribute('href')));
-
-  function sizeTexture(){
-    const extra = Math.max(0, track.scrollWidth - innerWidth);
-    texSec.style.setProperty('--h', (innerHeight + extra) + 'px');
-  }
   let ticking = false;
   function updateScroll(){
     ticking = false;
@@ -1315,17 +1722,6 @@ const TONE_NAME = { gold:'暖金', beige:'米黄', grey:'灰色系' };
     // 起源：逐行显现
     { const r = origin.getBoundingClientRect(); const p = clamp(-r.top / Math.max(1, r.height - vh));
       originParts.forEach(el => el.classList.toggle('on', reduced ? r.top < vh*.5 : p >= +el.dataset.at)); }
-    // 纹理：纵向滚动映射为横向位移
-    { const r = texSec.getBoundingClientRect(); const max = Math.max(0, track.scrollWidth - innerWidth);
-      const p = clamp(-r.top / Math.max(1, r.height - vh));
-      track.style.transform = `translate3d(${(-max*p).toFixed(1)}px,0,0)`;
-      if (!reduced) texFigs.forEach(f => { const fr = f.getBoundingClientRect(); const d = Math.abs(fr.left + fr.width/2 - innerWidth/2) / innerWidth; f.style.setProperty('--s', (1 + .1*clamp(d)).toFixed(4)); }); }
-    // 光透：无鼠标时由滚动带动光斑
-    if (!pointerAt || performance.now() - pointerAt > 2500) {
-      const r = stage.getBoundingClientRect(); const p = clamp((vh - r.top) / (vh + r.height));
-      const t = [.25 + p*.55, .42 + Math.sin(p*Math.PI)*.12, .55 + Math.sin(p*Math.PI)*.6];
-      reduced ? light.set(t) : light.to(t);
-    }
     // 创始人背景：首屏保持明亮，往下滚动逐渐压暗，让叠在上面的文字可读
     { const r = founder.getBoundingClientRect(); const s = -r.top;
       const dim = tlVertical.matches ? clamp((s - vh*.2) / (vh*.7)) * .72 : clamp((s - vh*.55) / (vh*.8)) * .8;
@@ -1350,9 +1746,9 @@ const TONE_NAME = { gold:'暖金', beige:'米黄', grey:'灰色系' };
     navLinks.forEach((a,i) => a.classList.toggle('active', i===active));
   }
   addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(updateScroll); } }, { passive:true });
-  addEventListener('resize', () => { sizeTexture(); updateScroll(); });
-  addEventListener('load', () => { sizeTexture(); updateScroll(); });
-  sizeTexture(); updateScroll();
+  addEventListener('resize', updateScroll);
+  addEventListener('load', updateScroll);
+  updateScroll();
 
   /* ---------- 表单：失焦即校验，提交前再校验 ---------- */
   const form = $('#form');
